@@ -1,0 +1,56 @@
+const int pinoTrig = 9;
+const int pinoEcho = 10;
+
+const int ledVerde = 2;
+const int ledAmarelo = 3;
+const int ledVermelho = 4;
+
+
+
+void setup() {
+  pinMode(pinoTrig, OUTPUT);
+  pinMode(pinoEcho, INPUT);
+
+  pinMode(ledVerde, OUTPUT);
+  pinMode(ledAmarelo, OUTPUT);
+  pinMode(ledVermelho, OUTPUT);
+
+
+  Serial.begin(9600);
+
+}
+
+void loop() {
+  digitalWrite(pinoTrig, LOW);
+  delayMicroseconds(2);
+  digitalWrite(pinoTrig, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(pinoTrig, LOW);
+  
+  long duracao = pulseIn(pinoEcho, HIGH);
+
+  long distancia = (duracao * 0.0343) / 2;
+  
+  Serial.print("Distancia: ");
+  Serial.print(distancia);
+  Serial.println(" cm");
+
+  digitalWrite(ledVermelho, HIGH);
+
+  if (distancia > 20 && distancia < 50){
+    digitalWrite(ledVermelho, LOW);
+    digitalWrite(ledVerde, HIGH);
+    delay(5000);
+    
+    digitalWrite(ledVerde, LOW);
+    digitalWrite(ledAmarelo, HIGH);
+  
+    delay(3000);
+
+    digitalWrite(ledAmarelo, LOW);
+    digitalWrite(ledVermelho, HIGH);
+
+  }
+  
+  delay(100);
+}
